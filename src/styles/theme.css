@@ -1,0 +1,535 @@
+/* ==========================================================================
+   Project Rally — design system
+   Dark, multi-colour glassmorphism. The palette is drawn from the padel motif:
+   court cyan, ball lime, night-lighting violet/magenta, premium amber — a
+   considered multi-colour system rather than a single accent.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-0: #07080d;
+  --bg-1: #0b0d15;
+  --bg-2: #0e111b;
+  --panel: rgba(255, 255, 255, 0.045);
+  --panel-2: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.10);
+  --border-2: rgba(255, 255, 255, 0.16);
+
+  /* Text */
+  --text: #e9ecf6;
+  --text-dim: #9aa3b8;
+  --text-faint: #667087;
+
+  /* Thematic multi-colour accents */
+  --court: #22d3ee; /* cyan — the court */
+  --court-2: #38bdf8;
+  --ball: #a3e635; /* lime — the ball / value created */
+  --night: #a855f7; /* violet — night lighting */
+  --magenta: #d946ef;
+  --amber: #fbbf24; /* premium / caution */
+  --rose: #fb7185;
+  --emerald: #34d399;
+
+  /* Semantic */
+  --pos: #a3e635;
+  --neg: #fb7185;
+  --warn: #fbbf24;
+
+  /* Shape & depth */
+  --radius: 20px;
+  --radius-sm: 13px;
+  --radius-xs: 9px;
+  --shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 40px -8px;
+
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Sora', 'Inter Variable', system-ui, sans-serif;
+
+  --maxw: 1240px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-0);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.1;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--court) 40%, transparent);
+  color: #fff;
+}
+
+/* --- Layout helpers ------------------------------------------------------ */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+.row {
+  display: flex;
+  align-items: center;
+}
+.grid {
+  display: grid;
+}
+.muted {
+  color: var(--text-dim);
+}
+.faint {
+  color: var(--text-faint);
+}
+
+/* --- Glass surfaces ------------------------------------------------------ */
+.glass {
+  position: relative;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: var(--shadow);
+}
+/* Subtle top highlight that sells the "glass" feel */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 40%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.6;
+}
+.glass-pad {
+  padding: 20px;
+}
+
+/* --- Gradient text ------------------------------------------------------- */
+.grad-text {
+  background: linear-gradient(100deg, var(--court) 0%, var(--court-2) 30%, var(--night) 70%, var(--magenta) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.grad-text-value {
+  background: linear-gradient(100deg, var(--ball), var(--court));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* --- Chips / pills ------------------------------------------------------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  font-size: 12.5px;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+/* --- Buttons ------------------------------------------------------------- */
+.btn {
+  appearance: none;
+  border: 1px solid var(--border-2);
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text-dim);
+}
+
+/* --- Segmented control --------------------------------------------------- */
+.segmented {
+  position: relative;
+  display: inline-flex;
+  padding: 5px;
+  gap: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+}
+.segmented button {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+.segmented button[data-active='true'] {
+  color: #06070c;
+}
+.seg-indicator {
+  position: absolute;
+  z-index: 0;
+  top: 5px;
+  bottom: 5px;
+  border-radius: 999px;
+  background: linear-gradient(100deg, var(--court), var(--court-2));
+  box-shadow: 0 4px 18px -4px var(--court);
+}
+
+/* --- Sliders ------------------------------------------------------------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.field-label {
+  font-size: 13px;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+.field-value {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--accent, var(--court)) 0%,
+    var(--accent, var(--court)) var(--fill, 50%),
+    rgba(255, 255, 255, 0.09) var(--fill, 50%),
+    rgba(255, 255, 255, 0.09) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, var(--court)) 35%, transparent),
+    0 0 14px color-mix(in srgb, var(--accent, var(--court)) 80%, transparent);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+.slider::-moz-range-thumb {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, var(--court)) 35%, transparent),
+    0 0 14px color-mix(in srgb, var(--accent, var(--court)) 80%, transparent);
+  cursor: pointer;
+}
+
+/* --- Stat readouts ------------------------------------------------------- */
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat-label {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+  font-weight: 600;
+}
+.stat-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.tone-pos {
+  color: var(--pos);
+}
+.tone-neg {
+  color: var(--neg);
+}
+.tone-warn {
+  color: var(--warn);
+}
+
+/* --- Section scaffolding ------------------------------------------------- */
+.eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  color: var(--court);
+}
+.section-title {
+  font-size: clamp(24px, 3vw, 34px);
+  margin-top: 8px;
+}
+
+/* --- Aurora background --------------------------------------------------- */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background: radial-gradient(1200px 800px at 12% -10%, rgba(34, 211, 238, 0.14), transparent 60%),
+    radial-gradient(1000px 700px at 92% 8%, rgba(168, 85, 247, 0.14), transparent 58%),
+    radial-gradient(1100px 900px at 60% 110%, rgba(163, 230, 53, 0.08), transparent 60%),
+    linear-gradient(180deg, var(--bg-0), var(--bg-1) 40%, var(--bg-2));
+}
+.aurora::after {
+  /* faint grain to avoid banding */
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  animation: drift 26s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(40px, -30px) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob {
+    animation: none;
+  }
+}
+
+/* --- Formulas (metric-card backs) --------------------------------------- */
+.formula {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 10px 12px;
+  line-height: 1.5;
+}
+.formula sub {
+  font-size: 0.72em;
+}
+.formula sup {
+  font-size: 0.72em;
+}
+
+/* --- Comparison table ---------------------------------------------------- */
+table.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  min-width: 560px;
+}
+table.compare th {
+  text-align: right;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  font-weight: 600;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-2);
+}
+table.compare th:first-child {
+  text-align: left;
+}
+table.compare td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  color: var(--text-dim);
+}
+table.compare td:first-child {
+  text-align: left;
+  color: var(--text);
+  font-weight: 500;
+}
+table.compare tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* --- Callout ------------------------------------------------------------- */
+.callout {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--court) 30%, var(--border));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--court) 8%, transparent), transparent);
+  font-size: 13.5px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+.callout strong {
+  color: var(--text);
+}
+.callout em {
+  color: var(--court);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* --- AI panel / markdown ------------------------------------------------- */
+.ai-body {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-dim);
+  min-height: 40px;
+}
+.md-h {
+  font-family: var(--font-display);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--court);
+  margin: 16px 0 6px;
+}
+.md-h:first-child {
+  margin-top: 0;
+}
+.md-p {
+  margin: 0 0 10px;
+}
+.md-ul {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+.md-ul li {
+  margin-bottom: 5px;
+}
+.md strong {
+  color: var(--text);
+  font-weight: 700;
+}
+.md em {
+  color: var(--text);
+  font-style: italic;
+}
+.ai-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  margin-left: 2px;
+  background: var(--court);
+  vertical-align: text-bottom;
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* --- Utility ------------------------------------------------------------- */
+.divider {
+  height: 1px;
+  background: var(--border);
+  border: 0;
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
